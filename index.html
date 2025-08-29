@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>مولد أكواد نايترو عشوائية</title>
+  <style>
+    body {
+      background-color: #1e1e1e;
+      color: #00ff99;
+      font-family: 'Courier New', monospace;
+      padding: 20px;
+      text-align: center;
+    }
+    button {
+      background-color: #00ff99;
+      color: #1e1e1e;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #output {
+      margin-top: 20px;
+      white-space: pre-line;
+      text-align: left;
+      max-height: 300px;
+      overflow-y: auto;
+      background: #2a2a2a;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎁 مولد أكواد نايترو 🎁</h1>
+  <button onclick="generateCodes()">توليد 10 أكواد</button>
+  <button onclick="downloadCodes()">تحميل الأكواد</button>
+  <div id="output"></div>
+
+  <script>
+    let codes = [];
+
+    function generateCode() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      let code = '';
+      for (let i = 0; i < 16; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return 'https://discord.gift/' + code;
+    }
+
+    function generateCodes() {
+      codes = [];
+      let output = '';
+      for (let i = 0; i < 10; i++) {
+        let newCode = generateCode();
+        codes.push(newCode);
+        output += newCode + '\n';
+      }
+      document.getElementById('output').innerText = output;
+    }
+
+    function downloadCodes() {
+      if (codes.length === 0) {
+        alert('لا توجد أكواد لتحميلها!');
+        return;
+      }
+      const blob = new Blob([codes.join('\n')], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'nitro-codes.txt';
+      a.click();
+    }
+  </script>
+</body>
+</html>
